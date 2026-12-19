@@ -1,0 +1,30 @@
+[tasks]
+bmc
+prove
+cover
+bmc_bug
+
+[options]
+bmc: mode bmc
+bmc: depth 20
+prove: mode prove
+prove: depth 15
+cover: mode cover
+cover: depth 25
+bmc_bug: mode bmc
+bmc_bug: depth 15
+
+[engines]
+smtbmc z3
+
+[script]
+bmc: read -formal wrapper.sv
+prove: read -formal wrapper.sv
+cover: read -formal wrapper.sv
+bmc_bug: read -formal -DSEED_BUG wrapper.sv
+read -formal riscv_formal_props.sv
+prep -top rv32_formal_top
+
+[files]
+rtl/wrapper.sv
+formal/riscv_formal_props.sv

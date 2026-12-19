@@ -1,0 +1,4 @@
+formal/formal/rv32_core_*/
+*.vcd
+*.yw
+*.il
